@@ -9,7 +9,7 @@
     <link rel="canonical" href="https://oscarbarrios.tech/static/assets/cv.html">
     <meta property="og:type" content="profile">
     <meta property="og:title" content="Oscar Barrios - QE Architect &amp; Platform Engineer | CV">
-    <meta property="og:description" content="QE Architect with 20 years in test automation, TestOps, CI/CD and observability, moving into Platform Engineering.">
+    <meta property="og:description" content="QE Architect with 20 years in test automation, TestOps, CI/CD and observability, building the pipelines and platforms that validate software at scale.">
     <meta property="og:url" content="https://oscarbarrios.tech/static/assets/cv.html">
     <meta property="og:image" content="https://oscarbarrios.tech/static/assets/img/landing/oscar-barrios.png">
         <!-- Google Analytics (GA4), loaded only for real visitors (see _includes/analytics.html) -->
@@ -109,7 +109,7 @@
                 <div class="mb-3.5">
                     <h4 class="text-[11px] font-semibold text-slate-400 uppercase mb-1.5">Linux &amp; Virtualization</h4>
                     <div class="flex flex-wrap gap-1.5">
-                        <span class="bg-slate-800 border border-slate-700 text-slate-300 text-[11px] px-2 py-0.5 rounded">openSUSE / SLES</span><span class="bg-slate-800 border border-slate-700 text-slate-300 text-[11px] px-2 py-0.5 rounded">KVM / QEMU</span><span class="bg-slate-800 border border-slate-700 text-slate-300 text-[11px] px-2 py-0.5 rounded">libvirt</span><span class="bg-slate-800 border border-slate-700 text-slate-300 text-[11px] px-2 py-0.5 rounded">Kubernetes / RKE2</span><span class="bg-slate-800 border border-slate-700 text-slate-300 text-[11px] px-2 py-0.5 rounded">Rancher Harvester</span>
+                        <span class="bg-slate-800 border border-slate-700 text-slate-300 text-[11px] px-2 py-0.5 rounded">openSUSE / SLES</span><span class="bg-slate-800 border border-slate-700 text-slate-300 text-[11px] px-2 py-0.5 rounded">AWS (EC2, AMI)</span><span class="bg-slate-800 border border-slate-700 text-slate-300 text-[11px] px-2 py-0.5 rounded">KVM / QEMU</span><span class="bg-slate-800 border border-slate-700 text-slate-300 text-[11px] px-2 py-0.5 rounded">libvirt</span><span class="bg-slate-800 border border-slate-700 text-slate-300 text-[11px] px-2 py-0.5 rounded">Kubernetes / RKE2</span><span class="bg-slate-800 border border-slate-700 text-slate-300 text-[11px] px-2 py-0.5 rounded">Rancher Harvester</span>
                     </div>
                 </div>
                 <div class="mb-3.5">
@@ -160,8 +160,8 @@
                     <i class="fas fa-user-check text-slate-500 text-lg"></i> Professional Summary
                 </h2>
                 <div class="text-slate-700 leading-relaxed text-sm space-y-3">
-                    <p>QE Architect and software engineer with 20 years of experience in Linux, test automation and CI/CD, now moving into Platform and Infrastructure Engineering. At SUSE I built and validated Linux environments at scale: infrastructure as code with Terraform/OpenTofu, Salt and Ansible, RPM and image builds with OBS, KIWI and Cobbler, zero-touch provisioning (PXE/TFTP, AutoYaST, cloud-init, Combustion), Jenkins and GitHub Actions pipelines, and Prometheus/Grafana observability.</p>
-                    <p>Earlier, at Telef&oacute;nica, I tested the components and the performance of a national CDN and benchmarked it against Akamai. I work mostly in Python, Bash and Go, and I share what I learn through open source, conference talks and mentoring.</p>
+                    <p>QE Architect and software engineer with 20 years of experience in Linux, test automation and CI/CD, building the pipelines, test infrastructure and platforms that validate software at scale. At SUSE I built and validated Linux environments at scale: infrastructure as code with Terraform/OpenTofu, Salt and Ansible, RPM and image builds with OBS, KIWI and Cobbler, zero-touch provisioning (PXE/TFTP, AutoYaST, cloud-init, Combustion), Jenkins and GitHub Actions pipelines, and Prometheus/Grafana observability.</p>
+                    <p>Earlier, at Telef&oacute;nica, I tested the components and the performance of a national CDN that was compared against Akamai&apos;s in the platform selection. I work mostly in Python, Bash and Ruby, read and contribute in Go, and I share what I learn through open source, conference talks and mentoring.</p>
                 </div>
             </section>
 
@@ -176,11 +176,11 @@
                     </li>
                     <li class="flex items-start gap-2">
                         <span class="text-slate-400 font-bold mt-0.5">&bull;</span>
-                        <div><strong class="text-slate-900">Validation at scale:</strong> built a maintenance-update pipeline running end-to-end tests on 70+ systems in parallel, cutting validation from about two weeks and 3&ndash;4 engineers to one or two days.</div>
+                        <div><strong class="text-slate-900">Validation at scale:</strong> built a maintenance-update pipeline running end-to-end tests on 70+ systems in parallel, cutting validation from about two weeks and 3&ndash;4 engineers to about two days; today one run covers up to 76 systems in about four hours.</div>
                     </li>
                     <li class="flex items-start gap-2">
                         <span class="text-slate-400 font-bold mt-0.5">&bull;</span>
-                        <div><strong class="text-slate-900">Faster feedback:</strong> smart test selection for pull requests based on code coverage (SeleniumConf 2025); PR acceptance runs took about one hour on average before.</div>
+                        <div><strong class="text-slate-900">Faster feedback:</strong> smart test selection for pull requests based on code coverage (SeleniumConf 2025), running about 5&times; fewer tests per pull request; PR acceptance runs took about one hour on average before.</div>
                     </li>
                     <li class="flex items-start gap-2">
                         <span class="text-slate-400 font-bold mt-0.5">&bull;</span>
@@ -188,7 +188,7 @@
                     </li>
                     <li class="flex items-start gap-2">
                         <span class="text-slate-400 font-bold mt-0.5">&bull;</span>
-                        <div><strong class="text-slate-900">Applied AI:</strong> AI Test Reviewer for pull requests and open-source agents that analyse test failures (FailTale) and explore applications (Agentic Test Explorer).</div>
+                        <div><strong class="text-slate-900">Applied AI:</strong> FailTale, a multi-agent reviewer that investigates failed tests (prototype, demoed on the real CI suite), an open-source flaky-test detector, and Agentic Test Explorer, which analyses pull requests and explores applications.</div>
                     </li>
                 </ul>
             </section>
@@ -223,9 +223,10 @@
                         <li>Led test architecture and strategy for a Linux systems-management product; earlier QE Squad Coordinator and Test Product Owner of a team of eight; drove a TestOps and Test Infrastructure as Code transformation.</li>
                         <li><strong>Configuration management:</strong> worked with Salt and Ansible, both used and supported by the product.</li>
                         <li><strong>Images and packages:</strong> created Open Build Service (OBS) projects to build RPM packages and images; worked with KIWI and Cobbler for image creation, as used by the product&apos;s Build Image Server component.</li>
+                        <li><strong>Public cloud:</strong> AWS for testing the product in the cloud: deploying and configuring EC2 instances with their networking and disks, and working with AMI images.</li>
                         <li><strong>Zero-touch provisioning:</strong> tested PXE booting over TFTP, and used AutoYaST, cloud-init and Combustion extensively to automate unattended installs and first-boot configuration, from boot to a ready system without manual steps.</li>
                         <li><strong>Provisioning test coverage:</strong> contributed end-to-end (Cucumber) tests covering OS-image builds with Kiwi, Cobbler/PXE boot (also through a proxy and the Retail flow), content lifecycle management, Salt formulas and the Ansible control node.</li>
-                        <li><strong>CI/CD:</strong> built and maintained GitHub Actions workflows for pull-request acceptance testing and container builds, including speeding up and refactoring the validation pipeline; Jenkins pipelines for parallel end-to-end validation and flaky-test tracking.</li>
+                        <li><strong>CI/CD:</strong> built and maintained GitHub Actions workflows for pull-request acceptance testing and container builds, including speeding up and refactoring the validation pipeline; migrated about 10 pipelines from Jenkins to GitHub Actions (results as merge blockers, about 5 minutes saved per trigger, one 128 GB hypervisor freed); Jenkins pipelines for parallel end-to-end validation and flaky-test tracking.</li>
                         <li><strong>Quality workflow:</strong> daily bug triage and tracking in Bugzilla, with GitHub for code and issues; DevContainers to standardise contributor environments.</li>
                     </ul>
                 </div>
@@ -250,9 +251,9 @@
                         <span class="bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-2.5 py-0.5 rounded mt-1 sm:mt-0 w-fit">Dec 2009 &ndash; Feb 2014</span>
                     </div>
                     <ul class="list-disc pl-5 text-[13px] text-slate-700 space-y-1 mt-2 marker:text-slate-400">
-                        <li>Tested both the components and the performance of Telef&oacute;nica's CDN (SmartCDN, core infrastructure for Movistar TV) and benchmarked its performance against Akamai.</li>
+                        <li>Tested both the components and the performance of Telef&oacute;nica's CDN (SmartCDN, core infrastructure for Movistar TV) and its performance was compared against Akamai&apos;s in the platform selection.</li>
                         <li>Led a QA team of three to five engineers: functional, performance and security testing, network diagnostics and automated testing in Java.</li>
-                        <li>Managed a fleet of 50+ Linux servers (Red Hat, KVM and QEMU).</li>
+                        <li>Managed a fleet of 50+ bare-metal Linux servers (Red Hat).</li>
                     </ul>
                 </div>
                 <div class="mb-6 print-break-inside-avoid">
