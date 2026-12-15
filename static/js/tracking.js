@@ -124,13 +124,14 @@
     var seen = {};
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting && en.target.id && !seen[en.target.id]) {
+        var big = en.intersectionRect && en.intersectionRect.height >= window.innerHeight * 0.4;
+        if (en.isIntersecting && (en.intersectionRatio >= 0.4 || big) && en.target.id && !seen[en.target.id]) {
           seen[en.target.id] = true;
           track('section_view', { section_id: en.target.id });
           io.unobserve(en.target);
         }
       });
-    }, { threshold: 0.4 });
+    }, { threshold: [0.1, 0.25, 0.4, 0.6, 0.9] });
     var secs = document.querySelectorAll('section[id]');
     for (var i = 0; i < secs.length; i++) { io.observe(secs[i]); }
   }
