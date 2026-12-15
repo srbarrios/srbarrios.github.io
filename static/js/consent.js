@@ -140,6 +140,7 @@
     var link = el('a', { id: 'ob-link', href: PRIVACY, 'aria-label': T.link }, T.link);
     link.addEventListener('click', function (e) { e.preventDefault(); showBanner(true); });
     document.body.appendChild(link);
+    if (!state || !state.analytics) { wipeAnalytics(); } // clean leftovers from visits before the banner existed
     if (!state) { showBanner(false); }
     gateEmbeds();
   }
