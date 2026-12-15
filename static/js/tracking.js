@@ -62,7 +62,30 @@
   var type = page.type || (/\/cv\.html$/.test(path) ? 'cv' : (path === '/' ? 'home' : 'other'));
   var isCv = type === 'cv';
 
-  var config = { page_type: type, content_group: type, visit_number: visits };
+  // Where the visitor jumped from (first page of the visit only; later pages keep the entry origin).
+  var refHost = '';
+  try { refHost = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) { refHost = ''; }
+  if (refHost === location.hostname.replace(/^www\./, '')) { refHost = ''; }
+  function originOf(h) {
+    if (!h) { return 'direct'; }
+    if (/(^|\.)(linkedin\.com|lnkd\.in)$/.test(h)) { return 'linkedin'; }
+    if (/(^|\.)github\.(com|io)$/.test(h)) { return 'github'; }
+    if (/(^|\.)(google|bing|duckduckgo|ecosia|yahoo)\./.test(h)) { return 'search'; }
+    if (/(^|\.)(t\.co|x\.com|twitter\.com|mastodon\.|bsky\.app)/.test(h)) { return 'social'; }
+    if (/(^|\.)testops\.tech$/.test(h)) { return 'testops_blog'; }
+    if (/mail\.|outlook\.|gmail\./.test(h)) { return 'email'; }
+    return 'other';
+  }
+  var origin = session.get('ob_origin');
+  if (!origin) {
+    origin = originOf(refHost);
+    if (qs.get('utm_source') && origin === 'direct') { origin = slug(qs.get('utm_source')); }
+    session.set('ob_origin', origin);
+    session.set('ob_origin_host', refHost);
+  }
+  refHost = session.get('ob_origin_host') || refHost;
+
+  var config = { page_type: type, content_group: type, visit_number: visits, traffic_origin: origin, referrer_host: refHost || 'direct' };
   if (company) { config.target_company = company; }
   if (qs.get('ga_debug') === '1') { config.debug_mode = true; }
 
@@ -93,7 +116,7 @@
   }
 
   // ---- CV page: the signal that matters ------------------------------------------------------------
-  if (isCv) { track('cv_view', { referrer_host: document.referrer ? (document.referrer.split('/')[2] || '') : 'direct' }); }
+  if (isCv) { track('cv_view', { traffic_origin: origin, referrer_host: refHost || 'direct' }); }
   addEventListener('beforeprint', function () { if (isCv) { track('cv_print'); } });
 
   // ---- Home sections ------------------------------------------------------------------------------
