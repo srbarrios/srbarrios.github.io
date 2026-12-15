@@ -86,7 +86,13 @@
   var origin = session.get('ob_origin');
   if (!origin) {
     origin = originOf(refHost);
-    if (qs.get('utm_source') && origin === 'direct') { origin = slug(qs.get('utm_source')); }
+    // A tagged link (?utm_source=linkedin&utm_medium=profile) beats the referrer: LinkedIn and email clients
+    // often strip it. Application links (?utm_medium=application) carry a company in utm_source, not a site.
+    var uSrc = slug(qs.get('utm_source') || '');
+    if (uSrc) {
+      if (/^(application|recruiter|referral|email|message)$/i.test(qs.get('utm_medium') || '')) { if (origin === 'direct') { origin = slug(qs.get('utm_medium')); } }
+      else { origin = uSrc; }
+    }
     session.set('ob_origin', origin);
     session.set('ob_origin_host', refHost);
   }
