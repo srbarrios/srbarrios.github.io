@@ -94,14 +94,40 @@
       "publisher": { "@id": "{{ site.url }}/#person" }
     },
     {
+      "@type": "ProfilePage",
+      "@id": "{{ site.url }}/#webpage",
+      "url": "{{ site.url }}/",
+      "name": {{ seo_title | strip | jsonify }},
+      "description": {{ seo_desc | strip | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": { "@id": "{{ site.url }}/#website" },
+      "about": { "@id": "{{ site.url }}/#person" },
+      "mainEntity": { "@id": "{{ site.url }}/#person" }
+    },
+    {
       "@type": "Person",
       "@id": "{{ site.url }}/#person",
       "name": {{ site.author.name | jsonify }},
+      "alternateName": "{{ site.author.first_name }} {{ site.author.last_name }}",
       "url": "{{ site.url }}/",
       "image": "{{ seo_image }}",
       "jobTitle": {{ site.author.job_title | jsonify }},
       "description": {{ site.description | strip | jsonify }},
-      "knowsAbout": ["Test automation", "Quality engineering", "TestOps", "CI/CD", "Observability", "Platform engineering", "Infrastructure as Code", "KVM", "Terraform", "Kubernetes", "Playwright", "Python", "Go", "TypeScript"],
+      "hasOccupation": [
+        {
+          "@type": "Occupation",
+          "name": "QE Architect",
+          "description": "Test architecture, TestOps and CI/CD for large-scale end-to-end validation.",
+          "skills": "TestOps, test automation, CI/CD, Jenkins, GitHub Actions, observability, flaky test management"
+        },
+        {
+          "@type": "Occupation",
+          "name": "Platform Engineer",
+          "description": "Infrastructure as code, virtualisation and observability for build and test platforms.",
+          "skills": "Terraform, OpenTofu, Salt, KVM, Kubernetes, Prometheus, Grafana"
+        }
+      ],
+      "knowsAbout": ["QE architecture", "Test automation", "Quality engineering", "TestOps", "CI/CD", "Jenkins", "GitHub Actions", "Observability", "Flaky test management", "Platform engineering", "Infrastructure as Code", "Terraform", "OpenTofu", "KVM", "Kubernetes", "Prometheus", "Grafana", "Playwright", "Python", "Go", "TypeScript"],
       "sameAs": [
         "https://github.com/{{ site.author.github_username }}",
         "https://www.linkedin.com/in/{{ site.author.linkedin_id }}",

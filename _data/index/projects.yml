@@ -7,7 +7,7 @@
   gh_user: uyuni-project
   url: https://github.com/uyuni-project/sumaform
   img: /static/assets/img/landing/sumaform.png
-  desc: Infrastructure as Code (Terraform/OpenTofu + Salt) that deploys virtual machines for multiple operating systems on KVM/QEMU to build Uyuni test and demo environments. Long-time contributor, with 150+ pull requests.
+  desc: Infrastructure as Code (Terraform/OpenTofu + Salt) that deploys virtual machines for multiple operating systems on KVM/QEMU to build Uyuni test and demo environments. Long-time contributor, with 130+ merged pull requests.
 
 - name: Agentic Test Explorer
   i18n: agentic_test_explorer
