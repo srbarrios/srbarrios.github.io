@@ -3,10 +3,10 @@
 # Website settings
 title: oscarbarrios.tech
 description: >-
-  I combine quality and platform engineering: TestOps, CI/CD, automation and observability to ship reliable software and the infrastructure behind it.
-tagline: QE Architect | Test Automation, TestOps & Platform Engineering
-seo_home_title: QE Architect & Platform Engineering
-keywords: Oscar Barrios, QE Architect, test automation, TestOps, Platform Engineering, CI/CD, observability, Playwright, Python, Go, TypeScript, Kubernetes, Infrastructure as Code, KVM, Terraform, Prometheus, Grafana
+  QE Architect in TestOps and Platform Engineering: CI/CD, test infrastructure as code and observability. Maintenance validation cut from 2 weeks to 2 days.
+tagline: QE Architect, TestOps & Platform Engineering
+seo_home_title: QE Architect, TestOps & Platform Engineering
+keywords: Oscar Barrios, QE Architect, TestOps, Platform Engineering, test automation, CI/CD, observability, Infrastructure as Code, Jenkins, GitHub Actions, Terraform, OpenTofu, Prometheus, Grafana, Playwright, Python, Go
 #baseurl:  /Jalpc # if you have suburl as homepage like '/homepage', please change it to '/homepage' and your repo's name should be 'homepage'
 url: https://oscarbarrios.tech
 img_path: /static/assets/img/blog  # url should be '/homepage/static/assets/img/blog' as before
@@ -35,7 +35,7 @@ author:  # change following line to your infomation.
     - name: icon-ruby
     - name: icon-java
   desc: >
-    I combine quality engineering with platform engineering: TestOps, CI/CD, automation and observability to ship reliable software, plus the infrastructure behind it. 20 years turning slow, flaky feedback into fast, trustworthy pipelines and environments.<br>
+    QE Architect and TestOps engineer with a Platform Engineering edge. For eight years at SUSE I built the pipelines, test infrastructure as code and CI observability that validate Multi-Linux Manager: maintenance validation went from about two weeks to about two days and now runs across 70+ systems in parallel. 20 years turning slow, flaky feedback into fast, trustworthy pipelines and environments.<br>
 
 # Google Search Console verification (HTML tag method)
 google_site_verification: 50uAZomPB1SrZCCNNj0r6dNTQxTrg7ec-7JAH1vr3KY
