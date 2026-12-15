@@ -12,41 +12,9 @@
     <meta property="og:description" content="QE Architect with 20 years in test automation, TestOps, CI/CD and observability, building the pipelines and platforms that validate software at scale.">
     <meta property="og:url" content="https://oscarbarrios.tech/static/assets/cv.html">
     <meta property="og:image" content="https://oscarbarrios.tech/static/assets/img/landing/oscar-barrios.png">
-        <!-- Google Analytics (GA4), loaded only for real visitors (see _includes/analytics.html) -->
-    <script>
-        (function () {
-            var ID = 'G-YGDFX8WY5R';
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = function () { dataLayer.push(arguments); };
-            var ua = navigator.userAgent || '';
-            if (navigator.webdriver || /HeadlessChrome|PhantomJS|Lighthouse|bot|crawl|spider|slurp|python|curl|wget|java\//i.test(ua)) { return; }
-            var loaded = false, events = ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'];
-            function load() {
-                if (loaded) { return; }
-                loaded = true;
-                events.forEach(function (e) { removeEventListener(e, load, true); });
-                var s = document.createElement('script'); s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-                document.head.appendChild(s);
-                gtag('js', new Date()); gtag('config', ID);
-            }
-            events.forEach(function (e) { addEventListener(e, load, { capture: true, passive: true }); });
-            setTimeout(function () { if (document.visibilityState === 'visible') { load(); } }, 20000);
-        })();
-        document.addEventListener('click', function (e) {
-            var a = e.target.closest ? e.target.closest('a[href]') : null;
-            if (!a) return;
-            if (/cv\.pdf$/i.test(a.pathname || '')) {
-                gtag('event', 'cv_download', { file_name: 'cv.pdf', link_url: a.href, transport_type: 'beacon' });
-            } else if (a.href.indexOf('mailto:') === 0) {
-                gtag('event', 'contact_click', { method: 'email', transport_type: 'beacon' });
-            } else if (a.hostname.indexOf('linkedin.com') !== -1) {
-                gtag('event', 'contact_click', { method: 'linkedin', transport_type: 'beacon' });
-            } else if (a.hostname === 'github.com') {
-                gtag('event', 'contact_click', { method: 'github', link_url: a.href, transport_type: 'beacon' });
-            }
-        }, true);
-    </script>
+    <!-- Google Analytics (GA4): see /static/js/tracking.js -->
+    <script>window.OB_GA_ID = 'G-YGDFX8WY5R'; window.OB_PAGE = { type: 'cv', title: document.title };</script>
+    <script src="/static/js/tracking.js?v=20261215" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
