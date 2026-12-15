@@ -1,6 +1,7 @@
 /*
  * GA4 tracking for oscarbarrios.tech (shared by the Jekyll pages and static/assets/cv.html).
  *
+ * Runs only after the visitor grants "analytics" in consent.js (window.OBConsent).
  * Needs, before it loads:  window.OB_GA_ID = 'G-XXXX';  window.OB_PAGE = { type: 'home|post|blog_index|cv|talk|other', title: '...' }
  *
  * What it records
@@ -31,12 +32,18 @@
     set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } }
   };
 
+  // The owner can opt out once per browser: /?notrack=1 (undo with ?notrack=0). Needs no consent: it only stops tracking.
+  try {
+    var q0 = new URLSearchParams(location.search);
+    if (q0.get('notrack') === '1') { localStorage.setItem('ob_internal', '1'); }
+    if (q0.get('notrack') === '0') { localStorage.removeItem('ob_internal'); }
+  } catch (e) { /* ignore */ }
+
+  // Nothing below runs (no cookies, no storage, no request to Google) until the visitor grants "analytics".
+  function start() {
   var qs;
   try { qs = new URLSearchParams(location.search); } catch (e) { qs = { get: function () { return null; } }; }
 
-  // The owner opts out once per browser: /?notrack=1 (undo with ?notrack=0).
-  if (qs.get('notrack') === '1') { store.set('ob_internal', '1'); }
-  if (qs.get('notrack') === '0') { store.del('ob_internal'); }
   if (store.get('ob_internal') === '1') { return; }
 
   window.dataLayer = window.dataLayer || [];
@@ -85,7 +92,8 @@
   }
   refHost = session.get('ob_origin_host') || refHost;
 
-  var config = { page_type: type, content_group: type, visit_number: visits, traffic_origin: origin, referrer_host: refHost || 'direct' };
+  var config = { page_type: type, content_group: type, visit_number: visits, traffic_origin: origin, referrer_host: refHost || 'direct',
+    allow_google_signals: false, allow_ad_personalization_signals: false };
   if (company) { config.target_company = company; }
   if (qs.get('ga_debug') === '1') { config.debug_mode = true; }
 
@@ -210,4 +218,11 @@
       send('outbound_click', { link_domain: url.hostname });
     }
   }, true);
+  }
+
+  if (!window.OBConsent) { return; }
+  var started = false;
+  window.OBConsent.onChange(function (c) {
+    if (c && c.analytics && !started) { started = true; start(); }
+  });
 })();

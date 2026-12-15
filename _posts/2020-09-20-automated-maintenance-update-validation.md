@@ -38,6 +38,6 @@ One of the best outcomes of this automation is a much happier and more efficient
 The official recording of the session is available, and I've embedded it below so you can watch the full presentation and see all the details.
 <div class="video-container">
 <center>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/U1osyy6Lk00" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" data-consent-src="https://www.youtube.com/embed/U1osyy6Lk00" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </center>
 </div>

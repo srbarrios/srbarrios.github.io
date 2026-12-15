@@ -31,7 +31,7 @@ To debug our tests, we use ChromeDriver poping up a browser where we can follow 
 		<iframe 
 			width="800" 
 			height="500" 
-			src="https://www.youtube.com/embed/4U_68ddRAHg" 
+			data-consent-src="https://www.youtube.com/embed/4U_68ddRAHg" 
 			frameborder="0" 
 			allow="autoplay; encrypted-media; picture-in-picture" 
 			allowfullscreen>

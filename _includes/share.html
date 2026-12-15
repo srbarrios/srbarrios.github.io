@@ -1,15 +1,6 @@
-<div class="a2a_kit a2a_kit_size_32 a2a_default_style">
-<a class="a2a_dd" href="https://www.addtoany.com/share"></a>
-<a class="a2a_button_facebook"></a>
-<a class="a2a_button_twitter"></a>
-<a class="a2a_button_google_plus"></a>
-<a class="a2a_button_linkedin"></a>
+<div class="share-links" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0">
+  <span class="text-muted">Share:</span>
+  <a class="btn btn-white btn-xs" rel="noopener" target="_blank" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | uri_escape }}"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+  <a class="btn btn-white btn-xs" rel="noopener" target="_blank" href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | uri_escape }}&amp;text={{ page.title | uri_escape }}"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X</a>
+  <a class="btn btn-white btn-xs" href="mailto:?subject={{ page.title | uri_escape }}&amp;body={{ page.url | absolute_url | uri_escape }}"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email</a>
 </div>
-<script>
-var a2a_config = a2a_config || {};
-a2a_config.color_main = "D7E5ED";
-a2a_config.color_border = "AECADB";
-a2a_config.color_link_text = "333333";
-a2a_config.color_link_text_hover = "333333";
-</script>
-<script async src="https://static.addtoany.com/menu/page.js"></script>

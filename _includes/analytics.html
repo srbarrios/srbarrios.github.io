@@ -1,4 +1,9 @@
-<!-- Google Analytics (GA4): see static/js/tracking.js for what is recorded and how visitors are tagged -->
+<!-- Consent layer (cookies, third-party embeds) and GA4: see static/js/consent.js and static/js/tracking.js -->
+<script>
+  window.OB_PRIVACY_URL = '{{ "/privacy/" | relative_url }}';
+  {% if site.disqus %}window.OB_DISQUS = '{{ site.disqus.name }}';{% endif %}
+</script>
+<script src="{{ '/static/js/consent.js' | relative_url }}?v=20261215" defer></script>
 {% if site.ga %}
   {% assign ob_type = 'other' %}
   {% if page.title == 'index' %}{% assign ob_type = 'home' %}
@@ -8,7 +13,7 @@
     window.OB_GA_ID = '{{ site.ga.id }}';
     window.OB_PAGE = { type: '{{ ob_type }}', title: {{ page.title | jsonify }} };
   </script>
-  <script src="{{ '/static/js/tracking.js' | relative_url }}?v=20261215c" defer></script>
+  <script src="{{ '/static/js/tracking.js' | relative_url }}?v=20261215d" defer></script>
 {% endif %}
 
 <!-- Google Tag Manager -->
