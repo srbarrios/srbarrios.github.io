@@ -90,7 +90,7 @@ The unit tests run with the race detector against that fake Jenkins at the HTTP 
 * **Why not OpenTelemetry?** The Jenkins OpenTelemetry plugin is a good fit for traces. This project focuses on test metrics and can be scraped by an OpenTelemetry Collector through its Prometheus receiver, but it does not export OTLP.
 * **Documentation as a goal.** The repository includes an architecture guide with diagrams, a tutorial on the tech stack (metric types, PromQL, Grafana provisioning), a metrics reference and a production guide, so it can also be used to learn how this kind of monitoring is built.
 
-The first release, `v0.1.0`, includes binaries for Linux, macOS and Windows and a container image. Feedback and issues are welcome in the [repository](https://github.com/srbarrios/jenkins-testops-exporter).
+The first release, `v0.1.0`, includes binaries for Linux, macOS and Windows and a multi-arch container image (`ghcr.io/srbarrios/jenkins-testops-exporter:v0.2.0` is the current one). Feedback and issues are welcome in the [repository](https://github.com/srbarrios/jenkins-testops-exporter).
 
 ### Update (December 2026): a verdict for every failing test
 
