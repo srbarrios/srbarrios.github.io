@@ -49,3 +49,9 @@ The agent ships as a Docker image with a sidecar web server for the JSON output.
 Using an LLM for every test would be slow and expensive, and using only rules would miss the grey areas. Rules first, model for the doubtful cases, is a pattern I find useful in many TestOps problems: keep the deterministic part deterministic, and spend the model's reasoning where it adds value.
 
 The project is open source and no longer actively maintained, but the code remains available.
+
+<br><br>
+
+### Update (December 2026)
+
+The `jenkins-exporter` in this pipeline is the original [uyuni-project/jenkins-exporter](https://github.com/uyuni-project/jenkins-exporter), and it has not been modified. Separately, I have rewritten it as a personal project: [jenkins-testops-exporter](/jenkins-testops-exporter/), with counters and histograms, flaky detection built in and one Grafana dashboard per type of test. It is an independent rewrite with a different metric model, not a drop-in replacement, and this detector has not been adapted to its metrics.
