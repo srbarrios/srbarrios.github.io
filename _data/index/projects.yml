@@ -9,6 +9,14 @@
   img: /static/assets/img/landing/sumaform.png
   desc: Infrastructure as Code (Terraform/OpenTofu + Salt) that deploys virtual machines for multiple operating systems on KVM/QEMU to build Uyuni test and demo environments. Long-time contributor, with 130+ merged pull requests.
 
+- name: Jenkins TestOps Exporter
+  i18n: jenkins_testops_exporter
+  repo: jenkins-testops-exporter
+  gh_user: srbarrios
+  url: https://github.com/srbarrios/jenkins-testops-exporter
+  img: /static/assets/img/landing/jenkins-testops-exporter.png
+  desc: Prometheus exporter in Go that turns Jenkins test pipelines into TestOps metrics. It ships Grafana dashboards per test type (unit, integration, e2e), alerts, and a verdict for every failing test (flaky, regression, fixed, environmental) with score and explanation.
+
 - name: Agentic Test Explorer
   i18n: agentic_test_explorer
   repo: agentic-test-explorer
@@ -31,7 +39,7 @@
   gh_user: srbarrios
   url: https://github.com/srbarrios/jenkins-flaky-tests-detector
   img: /static/assets/img/landing/jenkins-flaky-tests-detector.png
-  desc: Dockerised Python agent that reads Jenkins test history from Prometheus, classifies flaky tests with an LLM and serves the result to Grafana.
+  desc: Dockerised Python agent that reads the test verdicts of Jenkins TestOps Exporter, asks an LLM (Gemini) only about the ambiguous cases and serves the result to Grafana.
 
 - name: Test Report Vibes
   i18n: test_report_vibes
