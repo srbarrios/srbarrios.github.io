@@ -91,3 +91,9 @@ The unit tests run with the race detector against that fake Jenkins at the HTTP 
 * **Documentation as a goal.** The repository includes an architecture guide with diagrams, a tutorial on the tech stack (metric types, PromQL, Grafana provisioning), a metrics reference and a production guide, so it can also be used to learn how this kind of monitoring is built.
 
 The first release, `v0.1.0`, includes binaries for Linux, macOS and Windows and a container image. Feedback and issues are welcome in the [repository](https://github.com/srbarrios/jenkins-testops-exporter).
+
+### Update (December 2026): a verdict for every failing test
+
+[`v0.2.0`](https://github.com/srbarrios/jenkins-testops-exporter/releases/tag/v0.2.0) goes beyond counting flips. Every test that has failed now gets a **verdict**: flaky, regression, fixed, environmental or ambiguous, with a flakiness score and a plain-language explanation. The rules use the code revision of each build, so a burst of failures that ends with a new commit is a fix, not a flake. The verdicts are exposed as metrics, as a JSON endpoint (`/api/v1/tests`), in two new dashboard panels and in two new alerts. The rules are explained in [Test verdicts](https://github.com/srbarrios/jenkins-testops-exporter/blob/main/docs/classification.md).
+
+They are heuristics, not proof, and the ones the rules cannot settle are labelled `ambiguous`. My [flaky tests detector](/jenkins-flaky-tests-detector/) v2 reads this endpoint and asks an LLM only about those.
