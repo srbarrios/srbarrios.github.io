@@ -15,7 +15,7 @@
   gh_user: srbarrios
   url: https://github.com/srbarrios/jenkins-testops-exporter
   img: /static/assets/img/landing/jenkins-testops-exporter.png
-  desc: Prometheus exporter in Go that turns Jenkins test pipelines into TestOps metrics. It ships Grafana dashboards per test type (unit, integration, e2e), alerts, and a verdict for every failing test (flaky, regression, fixed, environmental) with score and explanation.
+  desc: Prometheus exporter in Go that turns Jenkins test pipelines into TestOps metrics. It ships one Grafana dashboard per test type (unit, integration, e2e), alerts, a verdict for every failing test (flaky, regression, fixed, environmental) with score and explanation, failure causes, time to green and queue capacity.
 
 - name: Agentic Test Explorer
   i18n: agentic_test_explorer

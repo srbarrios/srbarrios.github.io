@@ -1,10 +1,10 @@
 ---
-title: "Jenkins TestOps Exporter: Rewriting a Jenkins Exporter to Answer Quality Questions"
+title: "Jenkins TestOps Exporter: Quality Metrics for Your Jenkins Test Pipelines"
 date: 2026-12-20T12:00:00+00:00
 author: Oscar Barrios
 layout: post
 comments: true
-desc: An open-source Prometheus exporter that turns Jenkins test results into TestOps metrics, with one Grafana dashboard per type of test, alert rules and a one-command demo.
+desc: "An open-source Prometheus exporter that turns Jenkins test results into TestOps metrics: one Grafana dashboard per type of test, a verdict for every failing test, failure causes, recovery times and queue capacity."
 permalink: /jenkins-testops-exporter/
 keywords: "jenkins,prometheus,exporter,grafana,testops,quality engineering,flaky tests,openmetrics,golang,observability"
 categories:
@@ -15,27 +15,19 @@ tags:
   - Observability
 ---
 
-Jenkins tells you whether a build passed. A Quality Engineering team needs a lot more: which tests are flaky, which ones fail most often, which ones are slowest, where the pipeline spends its time, and whether version `5.1` is less reliable than `5.0` or `qa` is flakier than `staging`. I rewrote an old Jenkins exporter from scratch to answer those questions, and it is now open source: **[jenkins-testops-exporter](https://github.com/srbarrios/jenkins-testops-exporter)**.
+Jenkins tells you whether a build passed. A Quality Engineering team needs a lot more: which tests are flaky, which ones fail most often, *why* they fail, how long a red pipeline stays red, where the time goes, and whether version `5.1` is less reliable than `5.0` or `qa` is flakier than `staging`. **[jenkins-testops-exporter](https://github.com/srbarrios/jenkins-testops-exporter)** is an open-source Prometheus exporter in Go that answers those questions from the Jenkins API, without plugins and without touching your pipelines.
 
 [![Home dashboard](https://raw.githubusercontent.com/srbarrios/jenkins-testops-exporter/main/docs/img/home.png)](https://github.com/srbarrios/jenkins-testops-exporter)
 
 <br><br>
 
-### Where it comes from
+### How it works
 
-The repository started as a fork of [uyuni-project/jenkins-exporter](https://github.com/uyuni-project/jenkins-exporter), an exporter that published one set of gauges per build. That model is good for browsing builds, and the dashboards built on it showed result trends, the tests that fail most, how long a test had been failing, stage timings and a table of recent builds. What it does not do well is scale and aggregate: every build adds new series, and questions over a time window ("how many times did this test fail this week?") need workarounds in every panel. It is also what fed my [flaky tests detector](/jenkins-flaky-tests-detector/), which has to reconstruct the history from those samples.
+The exporter polls the Jenkins JSON API, counts every finished build **exactly once** (a state file keeps that guarantee across restarts) and publishes the result on `/metrics`. Prometheus scrapes it and Grafana draws it. Jenkins is only the data source: the classification engine, the metrics, the API and the dashboards do not depend on it.
 
-The rewrite keeps the same idea, read-only access to the Jenkins API and a `/metrics` endpoint for Prometheus, and changes everything else.
-
-<br><br>
-
-### What changed
-
-* **Counters and histograms, not per-build gauges.** Builds, test executions, failures and flaky transitions are counters, and durations are histograms. `increase()`, `rate()` and `histogram_quantile()` then work over any window you choose in Grafana.
-* **Exactly-once ingestion.** Each finished build is counted once, even if it is seen on several polls, and an optional state file keeps that guarantee across restarts.
+* **Counters and histograms, not per-build gauges.** Builds, test executions, failures and flips are counters; durations are histograms. `increase()`, `rate()` and `histogram_quantile()` work over any window you choose in Grafana, and the series count does not grow with every build.
 * **Bounded cardinality.** A per-test series only exists for tests that have failed at least once, capped by a configurable limit, so a suite with thousands of tests does not flood Prometheus.
-* **Flaky detection built in.** A test that flips between pass and fail on the *same code revision* counts as a flaky transition. Different revisions are treated as a regression or a fix, not as flakiness.
-* **Generic by configuration.** Ordered regex rules classify a job into a type (`unit`, `integration`, `e2e`, whatever you use), extract labels from named groups and map build parameters such as `VERSION` or `ENVIRONMENT` to labels. Nothing has to change in your pipelines.
+* **Generic by configuration.** Ordered regex rules classify a job into a type (`unit`, `integration`, `e2e`, whatever you use), take labels from named groups and map build parameters such as `VERSION` or `ENVIRONMENT` to labels.
 
 ```yaml
 rules:
@@ -52,23 +44,54 @@ rules:
 
 ### One dashboard per type of test
 
-Unit, integration and end-to-end suites run on different schedules, fail for different reasons and are reviewed by different people, so mixing them in one dashboard is noise. Each type gets its own complete dashboard, and a home page summarises all of them.
+Unit, integration and end-to-end suites run on different schedules, fail for different reasons and are reviewed by different people, so mixing them in one dashboard is noise. Each type gets its own complete dashboard and a home page summarises all of them. Every dashboard has the same sections, with order and thresholds adapted to the type:
 
-Every dashboard has four sections: **health**, **flaky, failing and slow tests**, **pipeline stages** and **versions and environments**. The order and the thresholds follow the type: integration puts the stage timings first, because environment start-up usually dominates, while end-to-end puts flaky tests first and adds the browser.
+* **Health**: pass rate, green builds, duration percentiles, the latest builds.
+* **Recovery**: time to green, red builds before green, and how often a job turned green again *on the same code revision*, which points at the environment or a flaky test instead of the product.
+* **Flaky, failing and slow tests**: the top lists, plus *why do tests fail?*, with the failures grouped by cause.
+* **Pipeline stages**: where the time goes, and how long builds wait in the queue.
+* **Versions and environments**: a pass-rate matrix that shows which combination is red, and optionally the same by agent and by trigger.
 
 [![Top flaky, failed and slowest tests](https://raw.githubusercontent.com/srbarrios/jenkins-testops-exporter/main/docs/img/e2e-tests.png)](https://github.com/srbarrios/jenkins-testops-exporter/blob/main/docs/dashboards.md)
 
-The top lists (flaky, failed, failure ratio, slowest) answer "what should we fix next?". The stage panels show where the time goes, and the version by environment matrix shows at a glance which combination is red.
+The dashboards are generated by a Python script, so adding your own type (`performance`, `smoke`...) is one command, and CI checks that the committed JSON matches the generator.
+
+<br><br>
+
+### A verdict for every failing test
+
+Counting failures cannot tell a flaky test from a regression. Every test that has failed gets a **verdict** with a score and a plain-language reason:
+
+| Verdict | Meaning |
+|---|---|
+| `flaky` | Gives different results for the same code |
+| `regression` | Broken in a row since some build, and still open |
+| `fixed` | Failed before, healthy now |
+| `environmental` | Fails every time, or fails with timeouts and refused connections: a dead test or a broken environment |
+| `ambiguous` | The rules cannot tell yet |
+
+The rules look at the history of the test and at the **code revision** of each build: flipping between pass and fail on the same revision is the definition of flaky, while a burst of failures that ends with a new commit is a fix. The error message adds evidence: a test whose failures are mostly timeouts or connection errors is called environmental, not flaky. Verdicts are exposed as metrics, in the dashboards, in alert rules and as a JSON endpoint (`/api/v1/tests`). They are heuristics, not proof, and the cases the rules cannot settle are labelled `ambiguous`; my [flaky tests detector](/jenkins-flaky-tests-detector/) reads that endpoint and asks an LLM only about those.
+
+<br><br>
+
+### The questions around the tests
+
+Some of the most useful signals are not in the test report:
+
+* **Is the feedback slow because of the tests or because there is nowhere to run them?** Queue length, the longest wait and busy, idle and offline executors, from two requests per poll.
+* **Does it only fail on one machine, or only on scheduled runs?** Two optional labels, off by default because every label multiplies series: the **agent** that ran the build (with aliases to keep ephemeral agents bounded) and the **trigger** (timer, commit, user, upstream).
+* **Why do tests fail?** Error messages are grouped into a few configurable causes (timeout, connection, assertion, element not found...), counted per cause and never per test.
+* **How fast do we get green again?** Computed from results, timestamps and revisions that are already read, without extra requests.
 
 [![Pass rate by version and environment](https://raw.githubusercontent.com/srbarrios/jenkins-testops-exporter/main/docs/img/e2e-versions.png)](https://github.com/srbarrios/jenkins-testops-exporter/blob/main/docs/dashboards.md)
 
-The dashboards are generated by a Python script, so adding your own type (`performance`, `smoke`...) is one command, and CI checks that the committed JSON matches the generator. The repository also ships Prometheus alert rules for a low pass rate, flaky or repeatedly failing tests, stale pipelines, duration regressions and the health of the exporter itself.
+The repository also ships Prometheus alert rules (low pass rate, flaky or regressed tests, jobs red for a day, tests waiting for an executor, offline agents, stale pipelines, duration regressions and the health of the exporter itself), checked with `promtool` in CI.
 
 <br><br>
 
 ### Try it without a Jenkins
 
-A simulated Jenkins serves the same API as the real one and generates builds with flaky tests, regressions, several versions and environments. One command starts it together with the exporter, Prometheus and Grafana:
+A simulated Jenkins serves the same API as the real one and generates builds with flaky tests, regressions, several versions, environments, agents and triggers. One command starts it with the exporter, Prometheus and Grafana:
 
 ```bash
 git clone https://github.com/srbarrios/jenkins-testops-exporter
@@ -76,24 +99,19 @@ cd jenkins-testops-exporter
 docker compose -f deploy/docker-compose.yml up --build
 ```
 
-Open `http://localhost:3000` and give it a few minutes: counters only grow after the first scrape, so the charts fill in as builds arrive. The demo data is simulated, but the path from API to dashboard is the real one.
+Open `http://localhost:3000` and give it a few minutes: counters only grow after the first scrape, so the charts fill in as builds arrive. The demo data is simulated, but the path from API to dashboard is the real one. To use it with your Jenkins, run the container (`ghcr.io/srbarrios/jenkins-testops-exporter:v0.3.0`, linux/amd64 and arm64) or a binary from the releases page, give it a read-only user and a few rules.
 
 <br><br>
 
-### How far I have tested it
+### How far it has been tested
 
-The unit tests run with the race detector against that fake Jenkins at the HTTP level, and cover exactly-once counting, restarts, the flaky rules and the series cap. I also checked the client once against a real Jenkins 2.541.3 with a seeded job (folder discovery, build parameters, JUnit reports and stage timings) and the results matched what the seed was designed to produce. I have **not** run it against a large production installation yet, and matrix and multibranch layouts have had less testing than plain pipelines. Metric names may still change before a 1.0.
+The unit tests run with the race detector against a fake Jenkins at the HTTP level, and cover exactly-once counting, restarts, the verdict rules, failure causes, recovery and the series cap. The client was also checked once against a real Jenkins 2.541.3 with a seeded job (folder discovery, build parameters, JUnit reports and stage timings). I have **not** run it against a large production installation yet; the queue, agent, trigger and failure-cause fields follow the documented Jenkins API but have only been exercised against the simulated server, and matrix and multibranch layouts have had less testing than plain pipelines. Metric names may still change before a 1.0.
 
 ### Design notes
 
 * **Why pull and not push?** An exporter that Prometheus scrapes needs no changes in the pipelines and no Pushgateway, which keeps adoption easy.
 * **Why not OpenTelemetry?** The Jenkins OpenTelemetry plugin is a good fit for traces. This project focuses on test metrics and can be scraped by an OpenTelemetry Collector through its Prometheus receiver, but it does not export OTLP.
+* **Why a counter model?** An earlier generation of Jenkins exporters published one set of gauges per build, which is convenient to browse builds but adds series with every build and needs a workaround for every question over a time window. Counters and histograms trade that for cheap aggregation, and the latest builds are still available as a bounded list.
 * **Documentation as a goal.** The repository includes an architecture guide with diagrams, a tutorial on the tech stack (metric types, PromQL, Grafana provisioning), a metrics reference and a production guide, so it can also be used to learn how this kind of monitoring is built.
 
-The first release, `v0.1.0`, includes binaries for Linux, macOS and Windows and a multi-arch container image (`ghcr.io/srbarrios/jenkins-testops-exporter:v0.2.0` is the current one). Feedback and issues are welcome in the [repository](https://github.com/srbarrios/jenkins-testops-exporter).
-
-### Update (December 2026): a verdict for every failing test
-
-[`v0.2.0`](https://github.com/srbarrios/jenkins-testops-exporter/releases/tag/v0.2.0) goes beyond counting flips. Every test that has failed now gets a **verdict**: flaky, regression, fixed, environmental or ambiguous, with a flakiness score and a plain-language explanation. The rules use the code revision of each build, so a burst of failures that ends with a new commit is a fix, not a flake. The verdicts are exposed as metrics, as a JSON endpoint (`/api/v1/tests`), in two new dashboard panels and in two new alerts. The rules are explained in [Test verdicts](https://github.com/srbarrios/jenkins-testops-exporter/blob/main/docs/classification.md).
-
-They are heuristics, not proof, and the ones the rules cannot settle are labelled `ambiguous`. My [flaky tests detector](/jenkins-flaky-tests-detector/) v2 reads this endpoint and asks an LLM only about those.
+Feedback and issues are welcome in the [repository](https://github.com/srbarrios/jenkins-testops-exporter).
