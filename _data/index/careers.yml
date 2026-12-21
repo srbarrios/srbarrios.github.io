@@ -1,5 +1,6 @@
 # careers section data
 # if you don't have language feature(language.yml is empty), ignore "i18n" items
+
 - name:
     detail: SUSE
     i18n: suse
@@ -42,7 +43,7 @@
      <br><br>Develop new game and web services features, leading back-end side. Always focus on reusability and maintainability, I contributed in a game-server layer and collaborate embedded in a game team to bring awesome game features boosting monetization, retention and virality.
     i18n: king_job_detail
   date:
-    detail: Mar. 2014
+    detail: Mar. 2014 - May 2018
     i18n: mar_2014
   job:
     detail: Backend developer and Software Engineer in Test
@@ -59,12 +60,26 @@
      <br><br>I also contributed in other R&D projects, in charge of test automation, experience in advanced web acceleration, iOS/Android mobile apps and cloud platform.
     i18n: telefonica_job_detail
   date:
-    detail: Dec. 2009
+    detail: Dec. 2009 - Feb. 2014
     i18n: dec_2009
   job:
     detail: Software Engineer in Test and Test Lead
     i18n: sdet
   icon: icon-antenna
+
+- name:
+    detail: Université Henri Poincaré, Nancy 1
+    i18n: nancy
+  desc:
+    detail: Master's degree in Computer Science, specialty M2P Software Engineering, studied while working at LORIA - INRIA Nancy.
+    i18n: nancy_detail
+  date:
+    detail: 2008 - 2009
+    i18n: y_2008
+  job:
+    detail: Master in Computer Science (Software Engineering)
+    i18n: nancy_master
+  icon: icon-cplusplus
 
 - name:
     detail: INRIA
@@ -75,7 +90,7 @@
      <br><br>Contribution in a SOA platform, providing more flexibility in web services development in collaboration with the Eclipse community and OW2. Presented at JavaOne 2009.
     i18n: inria_job_detail
   date:
-    detail: sep. 2007
+    detail: Sep. 2007 - Sep. 2009
     i18n: sep_2007
   job:
     detail: Backend Developer
@@ -89,9 +104,23 @@
     detail: Learning from the builders how design and develop BPM process, using XPDL to define workflows. I did a performance analysis of BonitaSoft (before the spin- off), running it in cluster mode on different application containers and JVM distributions.    
     i18n: bull_job_detail
   date:
-    detail: Dec. 2006
-    i18n: dec_2006
+    detail: Feb. 2007 - Aug. 2007
+    i18n: feb_2007
   job:
     detail: Test Engineer
     i18n: test_engineer
   icon: icon-database-alt2
+
+- name:
+    detail: Universitat Rovira i Virgili
+    i18n: urv
+  desc:
+    detail: Computer Engineering degree (Enginyeria Informàtica) in Tarragona. In 2006-2007 I was also a research student in the AST group, within the PLANET project (augmented collaborative platform for advanced training), where I built <a href="/mr-planet-augmented-reality/">Mr. Planet</a>, an open-source augmented reality toolkit in C++ with OGRE and ARToolKit, which became my final-year project. I also co-authored a <a href="/estudio-bittorrent/">study of the BitTorrent protocol</a> for the P2P &amp; CDNs course and prepared a <a href="/el-sistema-pgp/">presentation about PGP</a> for the Cryptology course.
+    i18n: urv_job_detail
+  date:
+    detail: 2002 - 2008
+    i18n: y_2002
+  job:
+    detail: Computer Engineering Student
+    i18n: urv_student
+  icon: icon-cplusplus

@@ -82,3 +82,18 @@
   url: https://github.com/srbarrios/FailTale
   img: /static/assets/img/landing/failtale.png
   desc: An AI agent is triggered by test failures. It uses an MCP tool to perform remote SSH commands on relevant hosts, collects the resulting data, and analyzes it utilizing a multi-agent crew.
+
+- name: Mr. Planet
+  i18n: mr_planet
+  url: https://sourceforge.net/projects/mrplanet/
+  desc: Open-source augmented reality toolkit (C++, OGRE, ARToolKit) built at the Universitat Rovira i Virgili within the PLANET research project, in 2006-2007 as a student. Released under GPL v2.
+
+- name: Estudio de BitTorrent
+  i18n: estudio_bittorrent
+  url: /estudio-bittorrent/
+  desc: Student paper on the architecture of the BitTorrent protocol (trackers, peers, Tit for Tat, DHT), written at the URV with Jonathan Hernández for the P2P & CDNs course.
+
+- name: El sistema PGP
+  i18n: sistema_pgp
+  url: /el-sistema-pgp/
+  desc: Student presentation about PGP (encryption, digital signature, key generation) for the Cryptology course at the URV, preserved in the Internet Archive.
