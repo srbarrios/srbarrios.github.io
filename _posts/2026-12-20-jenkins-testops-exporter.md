@@ -46,11 +46,13 @@ rules:
 
 Unit, integration and end-to-end suites run on different schedules, fail for different reasons and are reviewed by different people, so mixing them in one dashboard is noise. Each type gets its own complete dashboard and a home page summarises all of them. Every dashboard has the same sections, with order and thresholds adapted to the type:
 
-* **Health**: pass rate, green builds, duration percentiles, the latest builds.
+* **Health**: pass rate, green builds, duration percentiles, the latest builds, and on the home page a coloured tile for every job.
 * **Recovery**: time to green, red builds before green, and how often a job turned green again *on the same code revision*, which points at the environment or a flaky test instead of the product.
 * **Flaky, failing and slow tests**: the top lists, plus *why do tests fail?*, with the failures grouped by cause.
-* **Pipeline stages**: where the time goes, and how long builds wait in the queue.
+* **Pipeline stages**: where the time goes, stage by stage, and how build durations are distributed.
 * **Versions and environments**: a pass-rate matrix that shows which combination is red, and optionally the same by agent and by trigger.
+
+[![Recovery: how fast do we get green again?](https://raw.githubusercontent.com/srbarrios/jenkins-testops-exporter/main/docs/img/unit-recovery.png)](https://github.com/srbarrios/jenkins-testops-exporter/blob/main/docs/dashboards.md)
 
 [![Top flaky, failed and slowest tests](https://raw.githubusercontent.com/srbarrios/jenkins-testops-exporter/main/docs/img/e2e-tests.png)](https://github.com/srbarrios/jenkins-testops-exporter/blob/main/docs/dashboards.md)
 
@@ -105,7 +107,7 @@ Open `http://localhost:3000` and give it a few minutes: counters only grow after
 
 ### How far it has been tested
 
-The unit tests run with the race detector against a fake Jenkins at the HTTP level, and cover exactly-once counting, restarts, the verdict rules, failure causes, recovery and the series cap. It has also been run against a real Jenkins 2.541.3 with a Docker agent: discovery, parameters, JUnit reports, stages, the queue and executors, an agent going offline, triggers (user, cron, upstream), failure messages and recovery times. That run found a real bug, since fixed: Pipeline builds have no `builtOn`, so the agent has to be read from the console log. I have **not** run it against a large production installation yet, and matrix and multibranch layouts have had less testing than plain pipelines. Metric names may still change before a 1.0.
+The unit tests run with the race detector against a fake Jenkins at the HTTP level, and cover exactly-once counting, restarts, the verdict rules, failure causes, recovery and the series cap. It has also been run against a real Jenkins 2.541.3 with Docker agents, including a four-hour run that produced the screenshots in this post: discovery, parameters, JUnit reports, stages, the queue and executors, an agent going offline, triggers (user, cron, upstream), failure messages and recovery times. I have **not** run it against a large production installation yet, and matrix and multibranch layouts have had less testing than plain pipelines. Metric names may still change before a 1.0.
 
 ### Design notes
 
