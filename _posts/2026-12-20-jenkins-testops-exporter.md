@@ -23,7 +23,7 @@ Jenkins tells you whether a build passed. A Quality Engineering team needs a lot
 
 ### Where it comes from
 
-The repository started as a fork of [uyuni-project/jenkins-exporter](https://github.com/uyuni-project/jenkins-exporter), a small exporter that published one gauge per build. It was fine for bookkeeping but poor for analysis: a gauge only tells you about the latest build, so questions over a time window ("how many times did this test fail this week?") need workarounds. It is also what feeds my [flaky tests detector](/jenkins-flaky-tests-detector/), which has to reconstruct the history from those samples.
+The repository started as a fork of [uyuni-project/jenkins-exporter](https://github.com/uyuni-project/jenkins-exporter), an exporter that published one set of gauges per build. That model is good for browsing builds, and the dashboards built on it showed result trends, the tests that fail most, how long a test had been failing, stage timings and a table of recent builds. What it does not do well is scale and aggregate: every build adds new series, and questions over a time window ("how many times did this test fail this week?") need workarounds in every panel. It is also what fed my [flaky tests detector](/jenkins-flaky-tests-detector/), which has to reconstruct the history from those samples.
 
 The rewrite keeps the same idea, read-only access to the Jenkins API and a `/metrics` endpoint for Prometheus, and changes everything else.
 
