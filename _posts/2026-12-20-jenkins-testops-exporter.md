@@ -99,13 +99,13 @@ cd jenkins-testops-exporter
 docker compose -f deploy/docker-compose.yml up --build
 ```
 
-Open `http://localhost:3000` and give it a few minutes: counters only grow after the first scrape, so the charts fill in as builds arrive. The demo data is simulated, but the path from API to dashboard is the real one. To use it with your Jenkins, run the container (`ghcr.io/srbarrios/jenkins-testops-exporter:v0.3.0`, linux/amd64 and arm64) or a binary from the releases page, give it a read-only user and a few rules.
+Open `http://localhost:3000` and give it a few minutes: counters only grow after the first scrape, so the charts fill in as builds arrive. The demo data is simulated, but the path from API to dashboard is the real one. To use it with your Jenkins, run the container (`ghcr.io/srbarrios/jenkins-testops-exporter:v0.3.1`, linux/amd64 and arm64) or a binary from the releases page, give it a read-only user and a few rules.
 
 <br><br>
 
 ### How far it has been tested
 
-The unit tests run with the race detector against a fake Jenkins at the HTTP level, and cover exactly-once counting, restarts, the verdict rules, failure causes, recovery and the series cap. The client was also checked once against a real Jenkins 2.541.3 with a seeded job (folder discovery, build parameters, JUnit reports and stage timings). I have **not** run it against a large production installation yet; the queue, agent, trigger and failure-cause fields follow the documented Jenkins API but have only been exercised against the simulated server, and matrix and multibranch layouts have had less testing than plain pipelines. Metric names may still change before a 1.0.
+The unit tests run with the race detector against a fake Jenkins at the HTTP level, and cover exactly-once counting, restarts, the verdict rules, failure causes, recovery and the series cap. It has also been run against a real Jenkins 2.541.3 with a Docker agent: discovery, parameters, JUnit reports, stages, the queue and executors, an agent going offline, triggers (user, cron, upstream), failure messages and recovery times. That run found a real bug, since fixed: Pipeline builds have no `builtOn`, so the agent has to be read from the console log. I have **not** run it against a large production installation yet, and matrix and multibranch layouts have had less testing than plain pipelines. Metric names may still change before a 1.0.
 
 ### Design notes
 
