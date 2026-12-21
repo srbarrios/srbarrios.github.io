@@ -86,14 +86,5 @@
 - name: Mr. Planet
   i18n: mr_planet
   url: https://sourceforge.net/projects/mrplanet/
+  img: /static/assets/img/landing/mr-planet.png
   desc: Open-source augmented reality toolkit (C++, OGRE, ARToolKit) built at the Universitat Rovira i Virgili within the PLANET research project, in 2006-2007 as a student. Released under GPL v2.
-
-- name: Estudio de BitTorrent
-  i18n: estudio_bittorrent
-  url: /estudio-bittorrent/
-  desc: Student paper on the architecture of the BitTorrent protocol (trackers, peers, Tit for Tat, DHT), written at the URV with Jonathan Hernández for the P2P & CDNs course.
-
-- name: El sistema PGP
-  i18n: sistema_pgp
-  url: /el-sistema-pgp/
-  desc: Student presentation about PGP (encryption, digital signature, key generation) for the Cryptology course at the URV, preserved in the Internet Archive.
