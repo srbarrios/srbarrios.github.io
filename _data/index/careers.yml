@@ -115,7 +115,7 @@
     detail: Universitat Rovira i Virgili
     i18n: urv
   desc:
-    detail: Computer Engineering degree (Enginyeria Informàtica) in Tarragona. In 2006-2007 I was also a research student in the AST group, within the PLANET project (augmented collaborative platform for advanced training), where I built <a href="/mr-planet-augmented-reality/">Mr. Planet</a>, an open-source augmented reality toolkit in C++ with OGRE and ARToolKit, which became my final-year project. I also co-authored a <a href="/estudio-bittorrent/">study of the BitTorrent protocol</a> for the P2P &amp; CDNs course and prepared a <a href="/el-sistema-pgp/">presentation about PGP</a> for the Cryptology course.
+    detail: Computer Engineering degree (Enginyeria Informàtica) in Tarragona. In 2006-2007 I was also a research student in the AST group, within the PLANET project (augmented collaborative platform for advanced training), where I built <a href="/mr-planet-augmented-reality/">Mr. Planet</a>, an open-source augmented reality toolkit in C++ with OGRE and ARToolKit, which became my final-year project.
     i18n: urv_job_detail
   date:
     detail: 2002 - 2008
